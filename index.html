@@ -123,8 +123,9 @@
       inset: 0;
       z-index: 1000;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
+      padding-top: clamp(32px, 6.5vh, 68px);
       background: var(--ivory);
       overflow: hidden;
       transition: opacity 0.9s var(--ease), visibility 0.9s var(--ease);
@@ -136,9 +137,8 @@
       z-index: 0;
       background-image: url('assets/gate-bg.jpg');
       background-size: cover;
-      background-position: center 25%;
-      opacity: 0.85;
-      filter: saturate(0.92);
+      background-position: center 52%;
+      opacity: 1;
       pointer-events: none;
       transition: opacity 0.9s var(--ease), transform 1.2s var(--ease);
     }
@@ -152,8 +152,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background:
-        radial-gradient(ellipse at center, rgba(250, 247, 242, 0.72) 0%, rgba(238, 242, 232, 0.35) 60%, rgba(209, 219, 194, 0.45) 100%);
+      background: linear-gradient(180deg, rgba(244, 246, 242, 0.72) 0%, rgba(244, 246, 242, 0.35) 32%, transparent 56%);
       pointer-events: none;
       transition: opacity 0.8s var(--ease);
     }
@@ -174,7 +173,7 @@
       bottom: 0;
       width: 52%;
       z-index: 2;
-      opacity: 0.46;
+      opacity: 0.14;
       transition: transform 1.35s var(--ease);
       will-change: transform;
     }
@@ -235,7 +234,7 @@
       text-transform: uppercase;
       color: #2C3036;
       font-weight: 400;
-      margin-bottom: 36px;
+      margin-bottom: 24px;
     }
 
     .enter-btn {
