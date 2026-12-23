@@ -130,6 +130,38 @@
       transition: opacity 0.9s var(--ease), visibility 0.9s var(--ease);
     }
 
+    .gate-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: url('assets/gate-bg.jpg');
+      background-size: cover;
+      background-position: center 25%;
+      opacity: 0.85;
+      filter: saturate(0.92);
+      pointer-events: none;
+      transition: opacity 0.9s var(--ease), transform 1.2s var(--ease);
+    }
+
+    #gate.opening .gate-bg {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+
+    .gate-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse at center, rgba(250, 247, 242, 0.72) 0%, rgba(238, 242, 232, 0.35) 60%, rgba(209, 219, 194, 0.45) 100%);
+      pointer-events: none;
+      transition: opacity 0.8s var(--ease);
+    }
+
+    #gate.opening .gate-veil {
+      opacity: 0;
+    }
+
     #gate.hidden {
       opacity: 0;
       visibility: hidden;
@@ -141,7 +173,8 @@
       top: 0;
       bottom: 0;
       width: 52%;
-      z-index: 1;
+      z-index: 2;
+      opacity: 0.46;
       transition: transform 1.35s var(--ease);
       will-change: transform;
     }
@@ -165,10 +198,11 @@
 
     .gate-content {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       text-align: center;
       padding: 24px;
       max-width: 560px;
+      text-shadow: 0 1px 18px rgba(250, 247, 242, 0.92);
       transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
     }
 
@@ -1218,6 +1252,8 @@
        ENTRY CURTAIN GATE
   ============================================================ -->
   <div id="gate" role="dialog" aria-label="Wedding Invitation">
+    <div class="gate-bg" aria-hidden="true"></div>
+    <div class="gate-veil" aria-hidden="true"></div>
     <div class="curtain curtain-left">
       <svg viewBox="0 0 400 900" preserveAspectRatio="none">
         <defs>
